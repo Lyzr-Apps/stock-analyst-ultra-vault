@@ -265,6 +265,75 @@ export async function triggerScheduleNow(scheduleId: string): Promise<ApiResult>
   }
 }
 
+/** Get schedule status with next run time information. */
+export async function getScheduleStatus(scheduleId: string): Promise<{
+  is_active: boolean
+  next_run?: string
+  cron_expression: string
+  timezone: string
+}> {
+  try {
+    const result = await getSchedule(scheduleId)
+    if (!result.success || !result.schedule) {
+      throw new Error(result.error || 'Failed to fetch schedule')
+    }
+    return {
+      is_active: result.schedule.is_active,
+      next_run: result.schedule.next_run_time || undefined,
+      cron_expression: result.schedule.cron_expression,
+      timezone: result.schedule.timezone,
+    }
+  } catch (error) {
+    throw error
+  }
+}
+
+/** Get schedule execution history. */
+export async function getScheduleHistory(scheduleId: string): Promise<Array<{
+  id: string
+  timestamp: string
+  status: 'success' | 'failed'
+  summary?: string
+}>> {
+  try {
+    const result = await getScheduleLogs(scheduleId, { limit: 10 })
+    if (!result.success) {
+      return []
+    }
+    return result.executions.map(exec => ({
+      id: exec.id,
+      timestamp: exec.executed_at,
+      status: exec.success ? 'success' : 'failed',
+      summary: exec.success ? 'Execution completed successfully' : exec.error_message || 'Execution failed',
+    }))
+  } catch (error) {
+    return []
+  }
+}
+
+/** Update schedule configuration. */
+export async function updateSchedule(
+  scheduleId: string,
+  params: {
+    cron_expression?: string
+    timezone?: string
+    message?: string
+    max_retries?: number
+    retry_delay?: number
+  }
+): Promise<ApiResult> {
+  try {
+    const res = await fetch('/api/scheduler', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'update', scheduleId, ...params }),
+    })
+    return res.json()
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Network error' }
+  }
+}
+
 // ---------------------------------------------------------------------------
 // DELETE
 // ---------------------------------------------------------------------------

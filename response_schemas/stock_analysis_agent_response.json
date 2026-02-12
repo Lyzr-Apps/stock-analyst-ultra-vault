@@ -1,0 +1,48 @@
+{
+  "agent_name": "Stock Analysis Agent",
+  "agent_id": "698d9859f5a7bcee1650d8f6",
+  "description": "Researches real-time stock prices, market trends, and news for configured portfolio holdings. Generates comprehensive analysis including price movements, key metrics, sector performance, and actionable insights. Compiles and sends daily morning briefing email.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "portfolio_summary": {
+      "total_stocks": "string",
+      "market_status": "string",
+      "overall_sentiment": "string"
+    },
+    "stock_analyses": [
+      {
+        "ticker": "string",
+        "current_price": "string",
+        "change": "string",
+        "change_percent": "string",
+        "analysis": "string",
+        "recommendation": "string"
+      }
+    ],
+    "insights": "string",
+    "email_sent": "boolean",
+    "timestamp": "string"
+  },
+  "example_response": {
+    "portfolio_summary": {
+      "total_stocks": "Number of stocks analyzed",
+      "market_status": "Current market condition description",
+      "overall_sentiment": "Portfolio sentiment with rationale"
+    },
+    "stock_analyses": [
+      {
+        "ticker": "Stock ticker symbol",
+        "current_price": "Current stock price",
+        "change": "Daily price change",
+        "change_percent": "Daily percentage change",
+        "analysis": "Detailed stock analysis",
+        "recommendation": "Actionable recommendation"
+      }
+    ],
+    "insights": "Comprehensive market insights",
+    "email_sent": false,
+    "timestamp": "Analysis timestamp ISO 8601"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "workflow_name": "Stock Portfolio Analyzer",
+  "workflow_type": "single_agent_scheduled",
+  "created_at": "2026-02-12T09:07:48Z",
+  "agents": [
+    {
+      "agent_id": "698d9859f5a7bcee1650d8f6",
+      "agent_name": "Stock Analysis Agent",
+      "agent_type": "text",
+      "provider": "Perplexity",
+      "model": "sonar-reasoning-pro",
+      "role": "Financial Market Research and Analysis Specialist",
+      "has_knowledge_base": false,
+      "has_tools": true,
+      "tools": ["gmail"],
+      "response_schema_file": "response_schemas/stock_analysis_agent_response.json"
+    }
+  ],
+  "schedules": [
+    {
+      "schedule_id": "698d9864ebe6fd87d1dcc169",
+      "agent_id": "698d9859f5a7bcee1650d8f6",
+      "agent_name": "Stock Analysis Agent",
+      "cron_expression": "0 7 * * *",
+      "timezone": "America/New_York",
+      "frequency_description": "Daily at 7:00 AM ET",
+      "is_active": true,
+      "next_run_time": "2026-02-12T07:00:00-05:00",
+      "message": "Analyze the following portfolio stocks and send the daily briefing email. Portfolio tickers: AAPL, GOOGL, MSFT, TSLA, NVDA. Send analysis to: user@example.com. Include current prices, daily changes, key metrics, recent news, market trends, and actionable recommendations in a professionally formatted email."
+    }
+  ],
+  "knowledge_bases": [],
+  "workflow_nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Scheduled Trigger (Daily 7AM)"
+    },
+    {
+      "id": "scheduler_node",
+      "type": "Scheduler",
+      "label": "Scheduled: Daily at 7:00 AM ET"
+    },
+    {
+      "id": "stock_analysis_agent",
+      "type": "Agent",
+      "label": "Stock Analysis Agent",
+      "agent_id": "698d9859f5a7bcee1650d8f6"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Email Portfolio Analysis"
+    }
+  ],
+  "workflow_edges": [
+    {"source": "input_node", "target": "scheduler_node"},
+    {"source": "scheduler_node", "target": "stock_analysis_agent"},
+    {"source": "stock_analysis_agent", "target": "output_node"}
+  ]
+}
